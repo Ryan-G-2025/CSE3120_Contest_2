@@ -1,0 +1,1 @@
+;universal variable stuff
