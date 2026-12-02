@@ -1,4 +1,5 @@
 INCLUDE Irvine32.inc
+INCLUDE gamevariables.inc
 
 ;map initialize
 
