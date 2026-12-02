@@ -1,7 +1,7 @@
 INCLUDE Irvine32.inc
 INCLUDE gamevariables.inc
 
-.data
+.code
 
 ;map settings and variables
 MAP_WIDTH = 40
@@ -38,11 +38,11 @@ MapInitialize PROC
   mov PlatformX[4], 15
   mov PlatformY[4], 18
   mov PlatformX[8], 25
-  mov PlatformX[8], 14
+  mov PlatformY[8], 14
   mov PlatformX[12], 10
-  mov PlatformX[12], 10
+  mov PlatformY[12], 10
   mov PlatformX[16], 20
-  mov PlatformX[16], 6
+  mov PlatformY[16], 6
 
   ret
 MapInitialize ENDP
@@ -51,19 +51,22 @@ MapInitialize ENDP
 
 ;map drawing
 CreateMap PROC
+  push esi
+
   ;create platforms
   mov ecx, PlatformCount
   mov esi, 0
 
 CreatePlatforms:
   cmp ecx, 0
-  je DrawEnemies
+  je CreateEnemies
   mov dh, BYTE PTR PlatformY[esi]
   mov dl, BYTE PTR PlatformX[esi]
   call Gotoxy
 
   ;create a platform
   mov al, '-'
+  call WriteChar
   call WriteChar
   call WriteChar
   call WriteChar
@@ -81,7 +84,7 @@ Create enemies:
 
 CreateEnemyLoop: 
   cmp ecx, 0
-  je MapDrawDone
+  je CreateMapDone
   mov dh, BYTE PTR EnemyY[esi]
   mov dl, BYTE PTR EnemyX[esi]
   call Gotoxy
@@ -95,6 +98,7 @@ CreateEnemyLoop:
 
 ;all done
 CreateMapDone:
+  pop esi
   ret
 
 CreateMap ENDP
