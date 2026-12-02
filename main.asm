@@ -1,8 +1,19 @@
-  INCLUDE Irvine32.inc
+INCLUDE Irvine32.inc
+INCLUDE gamevariables.inc
 
-
-  ;call other files/methods
-
-
-
-  ;gameover down here
+FRAME_DELAY = 100
+.code
+main PROC
+call Randomize
+call MapInitialize
+call PlayerInitialize
+GameLoop:
+call Clrscr
+call CreateMap
+call DrawPlayer
+mov  eax, FRAME_DELAY
+call Delay
+jmp  GameLoop
+exit
+main ENDP
+END main
