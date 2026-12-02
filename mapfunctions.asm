@@ -50,7 +50,7 @@ MapInitialize ENDP
 
 
 ;map drawing
-CreateDraw PROC
+CreateMap PROC
   ;create platforms
   mov ecx, PlatformCount
   mov esi, 0
@@ -63,7 +63,7 @@ CreatePlatforms:
   call Gotoxy
 
   ;create a platform
-  mov al, '='
+  mov al, '-'
   call WriteChar
   call WriteChar
   call WriteChar
@@ -73,6 +73,31 @@ CreatePlatforms:
   add esi, 4
   dec ecx
   jmp CreatePlatforms
+
+;creating enemies
+Create enemies: 
+  mov ecx, EnemyCount
+  mov esi, 0
+
+CreateEnemyLoop: 
+  cmp ecx, 0
+  je MapDrawDone
+  mov dh, BYTE PTR EnemyY[esi]
+  mov dl, BYTE PTR EnemyX[esi]
+  call Gotoxy
+
+;create the enemy
+  mov al, '&'
+  call WriteChar
+  add esi, 4
+  dec ecx
+  jmp CreateEnemyLoop
+
+;all done
+CreateMapDone:
+  ret
+
+CreateMap ENDP
 
 
 
