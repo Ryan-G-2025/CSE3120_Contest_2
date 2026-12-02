@@ -23,3 +23,10 @@ EXTERN GameActive:DWORD
 ;score
 EXTERN CurrScore:DWORD
 EXTERN HighScore:DWORD
+
+;procedures
+MapInitialize PROTO
+CreateMap PROTO
+MapMoveUp PROTO
+PlayerInitialize PROTO
+DrawPlayer PROTO
