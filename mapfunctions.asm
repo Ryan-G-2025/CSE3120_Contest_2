@@ -22,12 +22,31 @@ PlatformY DWORD MAX_PLATFORMS DUP(0)
 EnemyX DWORD MAX_ENEMIES DUP(0)
 EnemyY DWORD MAX_ENEMIES DUP(0)
 
+
 .code
 
-
-
-
 ;map initialize
+MapInitialize PROC
+;reset vars
+  mov MapOffset, 0
+  mov PlatformCount, 5
+  mov EnemyCount, 0
+
+;platform initial position
+  mov PlatformX[0], 5
+  mov PlatformY[0], 22
+  mov PlatformX[4], 15
+  mov PlatformY[4], 18
+  mov PlatformX[8], 25
+  mov PlatformX[8], 14
+  mov PlatformX[12], 10
+  mov PlatformX[12], 10
+  mov PlatformX[16], 20
+  mov PlatformX[16], 6
+
+  ret
+MapInitialize ENDP
+
 
 
 ;map drawing
