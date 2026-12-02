@@ -6,6 +6,7 @@ START_Y = 21
 PLAYER_CHAR = '@'
 LEFT_KEY = 'a'
 RIGHT_KEY = 'd'
+ESC_KEY = 1Bh
 
 .data
 PlayerX        DWORD START_X
@@ -29,20 +30,30 @@ call WriteChar
 ret
 DrawPlayer ENDP
 
-
 ;NOT LEARNED IN CLASS : learned from https://csc.csudh.edu/mmccullough/asm/help/source/irvinelib/readkey.htm
 CheckInput PROC USES eax ebx edx
 call ReadKey
 jz   InputDone
+cmp  al, ESC_KEY
+jne  CheckLeft
+mov  GameActive, 0
+jmp  InputDone
+CheckLeft :
 cmp  al, LEFT_KEY
 jne  CheckRight
 dec  PlayerX
+cmp  PlayerX, 0
+jge  InputDone
+mov  PlayerX, MAP_WIDTH - 1
 jmp  InputDone
 CheckRight :
 cmp  al, RIGHT_KEY
 jne  InputDone
 inc  PlayerX
-InputDone :
+cmp  PlayerX, MAP_WIDTH
+jl   InputDone
+mov  PlayerX, 0
+InputDone:
 ret
 CheckInput ENDP
 
