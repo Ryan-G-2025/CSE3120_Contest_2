@@ -3,20 +3,27 @@ INCLUDE gamevariables.inc
 
 FRAME_DELAY = 100
 
+.data
+GameActive DWORD 1
+
 .code
 main PROC
 call Randomize
 call MapInitialize
 call PlayerInitialize
+mov  GameActive, 1
 GameLoop:
 call CheckInput
+cmp  GameActive, 0
+je   EndGame
 call Clrscr
 call CreateMap
 call DrawPlayer
 mov  eax, FRAME_DELAY
 call Delay
 jmp  GameLoop
+EndGame :
+call Clrscr
 exit
 main ENDP
-
 END main
