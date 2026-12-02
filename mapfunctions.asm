@@ -82,10 +82,50 @@ CreateMapDone:
 CreateMap ENDP
 
 
-
-
-
 ;move the map up
+MapMoveUp PROC
+  push esi
+;move platforms 
+  mov ecx, PlatformCount
+  mov esi, 0
+
+MovePlatforms:
+;move platforms
+  cmp ecx, 0
+  je MoveEnemies
+  add PlatformY[esi], 1
+;next platform
+  add esi, 4
+  dec ecx
+  jmp MovePlatforms
+
+MoveEnemies:
+;move enemies
+  mov ecx, EnemyCount
+  mov esi, 0
+
+MoveEnemyLoop:
+  cmp ecx, 0
+  je MapMoveDone
+;move enemies
+  add EnemyY[esi], 1
+;next enemy
+  add esi, 4
+  dec ecx
+  jmp MoveEnemyLoop
+
+;track map movement
+MapMoveDone:
+  add MapOffset, 1
+  pop esi
+  ret
+MapMoveUp ENDP
+
+
+
+
+
+
 
 
 ;platform/map generation
