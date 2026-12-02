@@ -50,6 +50,32 @@ MapInitialize ENDP
 
 
 ;map drawing
+CreateDraw PROC
+  ;create platforms
+  mov ecx, PlatformCount
+  mov esi, 0
+
+CreatePlatforms:
+  cmp ecx, 0
+  je DrawEnemies
+  mov dh, BYTE PTR PlatformY[esi]
+  mov dl, BYTE PTR PlatformX[esi]
+  call Gotoxy
+
+  ;create a platform
+  mov al, '='
+  call WriteChar
+  call WriteChar
+  call WriteChar
+  call WriteChar
+
+  ;move next
+  add esi, 4
+  dec ecx
+  jmp CreatePlatforms
+
+
+
 
 
 ;move the map up
