@@ -81,6 +81,7 @@ jge  ScrollDone
 mov  PlayerY, SCROLL_ROW
 call MapMoveUp
 call MapGenerate
+call EnemyRecycle
 mov  eax, MapOffset
 mov  edx, 0
 mov  ebx, ENEMY_INTERVAL
