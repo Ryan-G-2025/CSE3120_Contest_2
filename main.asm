@@ -18,6 +18,7 @@ GameLoop:
 call CheckInput
 call MapCollision
 call UpdatePlayer
+call ScrollCheck
 cmp  GameActive, 0
 je   EndGame
 call Clrscr
