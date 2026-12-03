@@ -73,4 +73,14 @@ UpdateDone:
 ret
 UpdatePlayer ENDP
 
+ScrollCheck PROC
+cmp  PlayerY, SCROLL_ROW
+jge  ScrollDone
+mov  PlayerY, SCROLL_ROW
+call MapMoveUp
+call MapGenerate
+ScrollDone:
+ret
+ScrollCheck ENDP
+
 END
