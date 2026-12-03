@@ -57,4 +57,20 @@ InputDone:
 ret
 CheckInput ENDP
 
+UpdatePlayer PROC
+cmp  PlayerVelocity, 0
+jl   MoveUp
+inc  PlayerY
+jmp  CheckBottom
+MoveUp:
+dec  PlayerY
+inc  PlayerVelocity
+CheckBottom:
+cmp  PlayerY, MAP_HEIGHT
+jl   UpdateDone
+mov  GameActive, 0
+UpdateDone:
+ret
+UpdatePlayer ENDP
+
 END
