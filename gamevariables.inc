@@ -37,3 +37,4 @@ PlayerInitialize PROTO
 DrawPlayer PROTO
 CheckInput PROTO
 UpdatePlayer PROTO
+ScrollCheck PROTO
