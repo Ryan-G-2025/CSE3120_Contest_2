@@ -191,14 +191,17 @@ EnemyGenerate PROC
   mov eax, EnemyCount
   cmp eax, MAX_ENEMIES
   jge EnemyGenerateDone
+;get array index
+  mov ebx, EnemyCount
+  shl ebx, 2
 ;make random x position
   mov eax, MAP_WIDTH
   call RandomRange
-  mov EnemyX[EnemyCount * 4], eax
+  mov EnemyX[ebx], eax
 ;make random y position
   mov eax, MAP_HEIGHT
   call RandomRange
-  mov EnemyY[EnemyCount * 4], eax
+  mov EnemyY[ebx], eax
 ;inc enemy count
   inc EnemyCount
 
@@ -209,6 +212,32 @@ EnemyGenerateDone:
 EnemyGenerate endp
 
 ;collision
+MapCollision PROC
+  push eax
+  push ebx
+  push ecx
+  push esi
+
+PlatformCollision:
+
+NextPlatform:
+
+CheckEnemies:
+
+EnemyCollision:
+
+NextEnemy:
+
+CollisionDone:
+  pop esi
+  pop ecx
+  pop ebx
+  pop eax
+  ret
+MapCollision ENDP
+
+
+
 
 
 ;score
