@@ -311,6 +311,7 @@ MapScore ENDP
 
 ;recycle enemies that left the screen
 EnemyRecycle PROC
+  push eax
   push ecx
   push esi
   mov ecx, EnemyCount
@@ -322,6 +323,10 @@ RecycleLoop:
   cmp EnemyY[esi], MAP_HEIGHT
   jl RecycleNext
   mov EnemyY[esi], 0
+  mov eax, MAP_WIDTH
+  call RandomRange
+  mov EnemyX[esi], eax
+
 RecycleNext:
   add esi, 4
   dec ecx
@@ -329,6 +334,7 @@ RecycleNext:
 RecycleDone:
   pop esi
   pop ecx
+  pop eax
   ret
 EnemyRecycle ENDP
 
