@@ -31,7 +31,8 @@ call ShowScore
 mov  eax, FRAME_DELAY
 call Delay
 jmp  GameLoop
-EndGame :
+EndGame:
+call GameOverScreen
 call Clrscr
 exit
 main ENDP
@@ -46,6 +47,7 @@ mov  eax, CurrScore
 call WriteDec
 ret
 ShowScore ENDP
+
 GameOverScreen PROC
 call Clrscr
 mGotoxy 15, 8
