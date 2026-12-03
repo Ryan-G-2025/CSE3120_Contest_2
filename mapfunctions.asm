@@ -183,27 +183,30 @@ GenerateDone:
   ret
 MapGenerate ENDP
 
-
 ;make enemies
 EnemyGenerate PROC
   push eax
   push ebx
-
-
+;check if room for enemy
+  mov eax, EnemyCount
+  cmp eax, MAX_ENEMIES
+  jge EnemyGenerateDone
+;make random x position
+  mov eax, MAP_WIDTH
+  call RandomRange
+  mov EnemyX[EnemyCount * 4], eax
+;make random y position
+  mov eax, MAP_HEIGHT
+  call RandomRange
+  mov EnemyY[EnemyCount * 4], eax
+;inc enemy count
+  inc EnemyCount
 
 EnemyGenerateDone:
   pop ebx
   pop eax
   ret
 EnemyGenerate endp
-
-
-
-
-
-
-
-
 
 ;collision
 
