@@ -172,9 +172,15 @@ HighestFound:
   mov PlatformY[esi, ebx
 
 NextPlatform:
-
-GenerateDone
-
+  add esi, 4
+  dec ecx
+  jmp GenerateLoop
+GenerateDone:
+  pop esi
+  pop ecx
+  pop ebx
+  pop eax
+  ret
 MapGenerate ENDP
 
 
