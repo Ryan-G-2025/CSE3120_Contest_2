@@ -1,6 +1,15 @@
 INCLUDE Irvine32.inc
 INCLUDE gamevariables.inc
 
+.data
+MapOffset     DWORD 0
+PlatformCount DWORD 0
+EnemyCount    DWORD 0
+PlatformX     DWORD MAP_PLATFORMS DUP(0)
+PlatformY     DWORD MAP_PLATFORMS DUP(0)
+EnemyX        DWORD MAX_ENEMIES DUP(0)
+EnemyY        DWORD MAX_ENEMIES DUP(0)
+
 .code
 
 ;map initialize
@@ -219,7 +228,7 @@ MapCollision PROC
   push esi
 ;check if player falling
   cmp PlayerVelocity, 0
-  jge CheckEnemies
+  jl CheckEnemies
 ;check platform collision
   mov ecx, PlatformCount
   mov esi, 0
@@ -242,7 +251,7 @@ PlatformCollision:
   cmp eax, ebx
   jge NextPlatform
 ;player on platform
-  mov PlayerVelocity, 0
+  mov PlayerVelocity, JUMP_VELOCITY
   jmp CheckEnemies
 
 NextPlatform:
@@ -299,5 +308,4 @@ ScoreDone:
   ret
 MapScore ENDP
 
-
-
+END
