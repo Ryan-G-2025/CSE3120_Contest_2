@@ -1,5 +1,6 @@
 INCLUDE Irvine32.inc
 INCLUDE gamevariables.inc
+INCLUDE Macros.inc
 
 FRAME_DELAY = 100
 
@@ -45,5 +46,25 @@ mov  eax, CurrScore
 call WriteDec
 ret
 ShowScore ENDP
+GameOverScreen PROC
+call Clrscr
+mGotoxy 15, 8
+mWrite "GAME OVER"
+mGotoxy 15, 10
+mWrite "Score: "
+mov  eax, CurrScore
+call WriteDec
+mGotoxy 15, 11
+mWrite "High Score: "
+mov  eax, HighScore
+call WriteDec
+mGotoxy 8, 14
+mWrite "Press Enter to continue"
+WaitEnter:
+call ReadChar
+cmp  al, 0Dh
+jne  WaitEnter
+ret
+GameOverScreen ENDP
 
 END main
