@@ -217,8 +217,33 @@ MapCollision PROC
   push ebx
   push ecx
   push esi
+;check if player falling
+  cmp PlayerVelocity, 0
+  jge CheckEnemies
+;check platform collision
+  mov ecx, PlatformCount
+  mov esi, 0
 
 PlatformCollision:
+  cmp ecx, 0
+  je CheckEnemies
+;check if player above
+  mov eax, PlayerY
+  inc eax
+  cmp eax, PlatformY[esi]
+  jne NextPlatform
+;check player x
+  mov eax, PlayerX
+  cmp eax, PlatformX[esi]
+  jl NextPlatform
+;check platform right
+  mov ebx, PlatformX[esi]
+  add ebx, PLATFORM_WIDTH
+  cmp eax, ebx
+  jge NextPlatform
+;player on platform
+  mov PlayerVelocity, 0
+  jmp CheckEnemies
 
 NextPlatform:
 
