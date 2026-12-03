@@ -246,12 +246,33 @@ PlatformCollision:
   jmp CheckEnemies
 
 NextPlatform:
+  add esi, 4
+  dec ecx
+  jmp PlatformCollision
 
 CheckEnemies:
+  mov ecx, EnemyCount
+  mov esi, 0
 
 EnemyCollision:
+  cmp ecx, 0
+  je CollisionDone
+;check enemy x
+  mov eax, PlayerX
+  cmp eax, EnemyX[esi]
+  jne NextEnemy
+;check enemy y
+  mov eax, PlayerY
+  cmp eax, EnemyY[esi]
+  jne NextEnemy
+;player hit enemy
+  mov GameActive, 0
+  jmp CollisionDone
 
 NextEnemy:
+  add esi, 4
+  dec ecx
+  jmp EnemyCollision
 
 CollisionDone:
   pop esi
