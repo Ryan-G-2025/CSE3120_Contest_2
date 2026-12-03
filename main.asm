@@ -13,6 +13,7 @@ ScoreTxt   BYTE "Score: ", 0
 .code
 main PROC
 call Randomize
+NewGame:
 call MapInitialize
 call PlayerInitialize
 mov  GameActive, 1
@@ -33,6 +34,12 @@ call Delay
 jmp  GameLoop
 EndGame:
 call GameOverScreen
+cmp  al, 'q'
+je   QuitGame
+cmp  al, 'Q'
+je   QuitGame
+jmp  NewGame
+QuitGame:
 call Clrscr
 exit
 main ENDP
@@ -61,11 +68,17 @@ mWrite "High Score: "
 mov  eax, HighScore
 call WriteDec
 mGotoxy 8, 14
-mWrite "Press Enter to continue"
+mWrite "Enter: play again   Q: quit"
 WaitEnter:
 call ReadChar
 cmp  al, 0Dh
-jne  WaitEnter
+je   KeyDone
+cmp  al, 'q'
+je   KeyDone
+cmp  al, 'Q'
+je   KeyDone
+jmp  WaitEnter
+KeyDone:
 ret
 GameOverScreen ENDP
 
