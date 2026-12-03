@@ -309,4 +309,27 @@ ScoreDone:
   ret
 MapScore ENDP
 
+;recycle enemies that left the screen
+EnemyRecycle PROC
+  push ecx
+  push esi
+  mov ecx, EnemyCount
+  mov esi, 0
+
+RecycleLoop:
+  cmp ecx, 0
+  je RecycleDone
+  cmp EnemyY[esi], MAP_HEIGHT
+  jl RecycleNext
+  mov EnemyY[esi], 0
+RecycleNext:
+  add esi, 4
+  dec ecx
+  jmp RecycleLoop
+RecycleDone:
+  pop esi
+  pop ecx
+  ret
+EnemyRecycle ENDP
+
 END
