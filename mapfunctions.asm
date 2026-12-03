@@ -210,10 +210,8 @@ EnemyGenerate PROC
   mov eax, MAP_WIDTH
   call RandomRange
   mov EnemyX[ebx], eax
-;make random y position
-  mov eax, MAP_HEIGHT
-  call RandomRange
-  mov EnemyY[ebx], eax
+;start enemy at top row
+  mov EnemyY[ebx], 0
 ;inc enemy count
   inc EnemyCount
 
