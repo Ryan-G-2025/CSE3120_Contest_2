@@ -150,12 +150,26 @@ GenerateLoop:
   mov ecx, PlatformCount
   mov esi, 0
 
-
 FindHighest: 
+  cmp ecx, 0
+  je HighestFound
+  mov eax, PlatformY[esi]
+  cmp eax, ebx
+  jge CheckNext
+
+  mov ebx, eax
 
 CheckNext:
+  add esi, 4
+  dec ecx
+  jmp FindHighest
 
 HighestFound:
+  pop esi
+  pop ecx
+;make new highest
+  sub ebx, 5
+  mov PlatformY[esi, ebx
 
 NextPlatform:
 
