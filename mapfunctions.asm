@@ -282,8 +282,22 @@ CollisionDone:
   ret
 MapCollision ENDP
 
-
-
-
-
 ;score
+MapScore PROC
+  push eax
+;update curr score
+  mov eax, MapOffset
+  mov CurrScore, eax
+;check high score
+  cmp eax, HighScore
+  jle ScoreDone
+;update high score
+  mov HighScore, eax
+
+ScoreDone:
+  pop eax 
+  ret
+MapScore ENDP
+
+
+
