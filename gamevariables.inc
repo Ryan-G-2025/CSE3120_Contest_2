@@ -38,3 +38,4 @@ DrawPlayer PROTO
 CheckInput PROTO
 UpdatePlayer PROTO
 ScrollCheck PROTO
+EnemyRecycle PROTO
