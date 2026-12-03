@@ -134,7 +134,23 @@ MapGenerate PROC
   mov esi, 0
 
 GenerateLoop:
-  
+  cmp ecx, 0
+  je GenerateDone
+;check platform is gone
+  cmp PlatformY[esi], MAP_HEIGHT
+  jl NextPlatform
+;make new random x position
+  mov eax, MAP_WIDTH - PLATFORM_WIDTH
+  call RandomRange
+  mov PlatformX[esi], eax
+;find highest platform
+  mov ebx, MAP_HEIGHT
+  push ecx
+  push esi
+  mov ecx, PlatformCount
+  mov esi, 0
+
+
 FindHighest: 
 
 CheckNext:
