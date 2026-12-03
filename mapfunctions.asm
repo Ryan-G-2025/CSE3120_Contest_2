@@ -122,13 +122,30 @@ MapMoveDone:
 MapMoveUp ENDP
 
 
-
-
-
-
-
-
 ;platform/map generation
+MapGenerate PROC
+;pushing registers
+  push eax
+  push ebx
+  push ecx
+  push esi
+;check platforms
+  mov ecx, PlatforCount
+  mov esi, 0
+
+GenerateLoop:
+  
+FindHighest: 
+
+CheckNext:
+
+HighestFound:
+
+NextPlatform:
+
+GenerateDone
+
+MapGenerate ENDP
 
 
 ;make enemies
