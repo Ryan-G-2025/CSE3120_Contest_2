@@ -7,6 +7,8 @@ PLAYER_CHAR = '@'
 LEFT_KEY = 'a'
 RIGHT_KEY = 'd'
 ESC_KEY = 1Bh
+SCROLL_ROW = 10
+ENEMY_INTERVAL = 40
 
 .data
 PlayerX        DWORD START_X
@@ -73,13 +75,20 @@ UpdateDone:
 ret
 UpdatePlayer ENDP
 
-ScrollCheck PROC
+ScrollCheck PROC USES eax ebx edx
 cmp  PlayerY, SCROLL_ROW
 jge  ScrollDone
 mov  PlayerY, SCROLL_ROW
 call MapMoveUp
 call MapGenerate
-ScrollDone:
+mov  eax, MapOffset
+mov  edx, 0
+mov  ebx, ENEMY_INTERVAL
+div  ebx
+cmp  edx, 0
+jne  ScrollDone
+call EnemyGenerate
+ScrollDone :
 ret
 ScrollCheck ENDP
 
