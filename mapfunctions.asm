@@ -130,7 +130,7 @@ MapGenerate PROC
   push ecx
   push esi
 ;check platforms
-  mov ecx, PlatforCount
+  mov ecx, PlatformCount
   mov esi, 0
 
 GenerateLoop:
@@ -169,7 +169,7 @@ HighestFound:
   pop ecx
 ;make new highest
   sub ebx, 5
-  mov PlatformY[esi, ebx
+  mov PlatformY[esi], ebx
 
 NextPlatform:
   add esi, 4
@@ -185,6 +185,24 @@ MapGenerate ENDP
 
 
 ;make enemies
+EnemyGenerate PROC
+  push eax
+  push ebx
+
+
+
+EnemyGenerateDone:
+  pop ebx
+  pop eax
+  ret
+EnemyGenerate endp
+
+
+
+
+
+
+
 
 
 ;collision
