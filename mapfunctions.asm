@@ -47,6 +47,8 @@ CreateMap PROC
 CreatePlatforms:
   cmp ecx, 0
   je CreateEnemies
+  cmp PlatformY[esi], 0
+  jl SkipPlatform
   mov dh, BYTE PTR PlatformY[esi]
   mov dl, BYTE PTR PlatformX[esi]
   call Gotoxy
@@ -59,6 +61,7 @@ CreatePlatforms:
   call WriteChar
   call WriteChar
 
+SkipPlatform:
   ;move next
   add esi, 4
   dec ecx
