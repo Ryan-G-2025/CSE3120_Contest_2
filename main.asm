@@ -16,6 +16,8 @@ call PlayerInitialize
 mov  GameActive, 1
 GameLoop:
 call CheckInput
+call MapCollision
+call UpdatePlayer
 cmp  GameActive, 0
 je   EndGame
 call Clrscr
