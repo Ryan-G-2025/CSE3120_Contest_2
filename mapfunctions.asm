@@ -180,7 +180,7 @@ HighestFound:
   pop esi
   pop ecx
 ;make new highest
-  sub ebx, 5
+  sub ebx, 4
   mov PlatformY[esi], ebx
 
 NextPlatform:
