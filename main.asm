@@ -5,6 +5,8 @@ FRAME_DELAY = 100
 
 .data
 GameActive DWORD 1
+CurrScore  DWORD 0
+HighScore  DWORD 0
 
 .code
 main PROC
